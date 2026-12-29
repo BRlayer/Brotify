@@ -1,0 +1,549 @@
+/* ========================================
+   RESET & VARIABLES
+   ======================================== */
+:root {
+    --bg-main: #12101d;
+    --bg-sidebar: #0b0a12;
+    --bg-player: #181526;
+    --bg-card: rgba(255, 255, 255, 0.05);
+    --bg-card-hover: rgba(255, 255, 255, 0.1);
+    --accent: #f5b041;
+    --accent-hover: #f8c471;
+    --text-main: #ffffff;
+    --text-muted: #9b97b2;
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: grid;
+    grid-template: 1fr auto / 260px minmax(0, 1fr);
+}
+
+/* ========================================
+   COVERS / IMÁGENES (BACKGROUND-IMAGE + HUE)
+   ======================================== */
+.cover {
+    background-color: hsl(var(--hue, 260), 65%, 52%);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    overflow: hidden;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.cover-large {
+    width: 130px;
+    height: 130px;
+    font-size: 3rem;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ========================================
+   SIDEBAR (NAV)
+   ======================================== */
+nav {
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+nav h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    padding: 0 8px;
+    letter-spacing: -0.5px;
+}
+
+#playlists {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+#playlists button {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.2s, color 0.2s;
+}
+
+#playlists button .cover {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+}
+
+#playlists button span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#playlists button:hover,
+#playlists button[aria-current="true"] {
+    background: var(--bg-card-hover);
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+#new-playlist {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+}
+
+#new-playlist input {
+    flex: 1;
+    min-width: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 9px 14px;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    outline: none;
+}
+
+#new-playlist input:focus {
+    border-color: var(--accent);
+}
+
+#new-playlist button {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    background: var(--bg-card-hover);
+    color: var(--text-main);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+}
+
+#new-playlist button:hover {
+    background: var(--accent);
+    color: #111;
+}
+
+/* ========================================
+   MAIN CONTENT
+   ======================================== */
+main {
+    background: linear-gradient(
+        180deg,
+        hsl(var(--hue, 260), 45%, 24%) 0%,
+        var(--bg-main) 280px
+    );
+    padding: 32px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+#view-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 6px;
+}
+
+#status {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* ========================================
+   ACTION BAR & BUTTONS
+   ======================================== */
+.action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+button {
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: var(--bg-card-hover);
+}
+
+button[aria-pressed="true"] {
+    background: rgba(245, 176, 65, 0.2);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.primary-button {
+    background: var(--accent);
+    color: #111;
+    border: none;
+    padding: 10px 24px;
+}
+
+.primary-button:hover {
+    background: var(--accent-hover);
+    transform: scale(1.03);
+}
+
+#search {
+    flex: 1;
+    min-width: 200px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 10px 18px;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    outline: none;
+}
+
+#search:focus {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+#notification {
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+#notification:empty {
+    display: none;
+}
+
+/* ========================================
+   SELECTOR "ADD TO..."
+   ======================================== */
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 9px 34px 9px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-card);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    color: var(--text-main);
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+select:hover,
+select:focus {
+    background-color: var(--bg-card-hover);
+    border-color: var(--accent);
+}
+
+select option {
+    background-color: var(--bg-player);
+    color: var(--text-main);
+}
+
+/* ========================================
+   TRACK LIST
+   ======================================== */
+#track-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#track-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid transparent;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+#track-list li:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border);
+}
+
+#track-list li.active {
+    background: rgba(245, 176, 65, 0.12);
+    border-color: rgba(245, 176, 65, 0.35);
+}
+
+/* Botón principal de la canción: imagen + título arriba, artista debajo */
+.track-button {
+    flex: 1;
+    min-width: 0;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    text-align: left;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-areas:
+        "cover title"
+        "artist artist";
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 8px;
+}
+
+.track-button .cover {
+    grid-area: cover;
+    width: 44px;
+    height: 44px;
+    font-size: 1.1rem;
+}
+
+/* Permite que strong y span dentro de .info participen en el grid de .track-button */
+.track-button .info {
+    display: contents;
+}
+
+.track-button strong {
+    grid-area: title;
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#track-list li.active .track-button strong {
+    color: var(--accent);
+}
+
+.track-button span {
+    grid-area: artist;
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ========================================
+   FOOTER / AUDIO PLAYER
+   ======================================== */
+footer {
+    grid-column: 1 / -1;
+    background-color: var(--bg-player);
+    border-top: 1px solid var(--border);
+    padding: 14px 24px;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.current-track {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+#current-cover {
+    width: 52px;
+    height: 52px;
+    font-size: 1.3rem;
+}
+
+.current-track > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+#track-title {
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#track-artist {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.player-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.player-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.player-buttons button {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+}
+
+#play-pause {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+}
+
+.progress {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.progress input[type="range"] {
+    flex: 1;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.volume-control input[type="range"] {
+    width: 100px;
+}
+
+input[type="range"] {
+    accent-color: var(--accent);
+    cursor: pointer;
+    height: 5px;
+}
+
+
+/* ========================================
+RESPONSIVE LAYOUT
+======================================== */
+@media (max-width: 700px) {
+    body {
+        grid-template: auto 1fr auto / minmax(0, 1fr);
+    }
+
+    nav {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 12px 16px;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    footer {
+        grid-column: auto;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    h1,
+    .volume-control,
+    .cover-large {
+        display: none;
+    }
+
+    #playlists {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+}

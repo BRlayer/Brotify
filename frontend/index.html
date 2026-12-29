@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>My Music</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+    <!-- ========================================
+         SIDEBAR
+    ========================================= -->
+
+    <nav>
+        <h1>My Music</h1>
+
+        <div id="playlists"></div>
+
+        <form id="new-playlist">
+            <input
+                id="playlist-name"
+                placeholder="New playlist"
+                aria-label="New playlist name"
+                maxlength="60"
+                required
+            >
+
+            <button type="submit" aria-label="Create playlist">+</button>
+        </form>
+    </nav>
+
+
+    <!-- ========================================
+         MAIN CONTENT
+    ========================================= -->
+
+    <main>
+
+        <div class="page-header">
+
+            <div id="cover" class="cover cover-large">♪</div>
+
+            <div>
+                <h2 id="view-title">All tracks</h2>
+                <p id="status" role="status"></p>
+            </div>
+
+        </div>
+
+
+        <!-- ========================================
+             ACTION BAR
+        ========================================= -->
+
+        <div class="action-bar">
+
+            <button id="play-all" class="primary-button">
+                ▶ Play
+            </button>
+
+            <input
+                id="search"
+                type="search"
+                placeholder="Search tracks or artists"
+                aria-label="Search"
+            >
+
+            <button id="refresh">
+                Refresh library
+            </button>
+
+            <button id="change-cover">
+                Change cover
+            </button>
+
+            <input
+                id="image-file"
+                type="file"
+                accept=".jpg,.jpeg,.png,.webp,.gif"
+                hidden
+            >
+
+            <button id="remove-cover" hidden>
+                Remove cover
+            </button>
+
+            <button id="delete-playlist" hidden>
+                Delete playlist
+            </button>
+
+        </div>
+
+
+        <!-- ========================================
+             NOTIFICATIONS
+        ========================================= -->
+
+        <p id="notification" role="alert"></p>
+
+
+        <!-- ========================================
+             TRACK LIST
+        ========================================= -->
+
+        <ul id="track-list"></ul>
+
+    </main>
+
+
+    <!-- ========================================
+         AUDIO PLAYER
+    ========================================= -->
+
+    <footer>
+
+        <!-- CURRENT TRACK -->
+
+        <div class="current-track">
+
+            <div id="current-cover" class="cover">♪</div>
+
+            <div>
+                <strong id="track-title">Choose a track</strong>
+                <span id="track-artist"></span>
+            </div>
+
+        </div>
+
+
+        <!-- PLAYER CONTROLS -->
+
+        <div class="player-center">
+
+            <div class="player-buttons">
+
+                <button id="shuffle" aria-pressed="false">
+                    Shuffle
+                </button>
+
+                <button id="previous" aria-label="Previous">
+                    ⏮
+                </button>
+
+                <button
+                    id="play-pause"
+                    class="primary-button"
+                    aria-label="Play or pause"
+                >
+                    ▶
+                </button>
+
+                <button id="next" aria-label="Next">
+                    ⏭
+                </button>
+
+                <button id="repeat" aria-pressed="false">
+                    Repeat
+                </button>
+
+            </div>
+
+
+            <!-- PLAYBACK PROGRESS -->
+
+            <div class="progress">
+
+                <span id="current-time">0:00</span>
+
+                <input
+                    id="progress-bar"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                    aria-label="Playback position"
+                >
+
+                <span id="duration">0:00</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- VOLUME -->
+
+        <label class="volume-control">
+            Volume
+
+            <input
+                id="volume"
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.8"
+            >
+        </label>
+
+    </footer>
+
+
+    <!-- ========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script src="/js/api.js"></script>
+    <script src="/js/player.js"></script>
+    <script src="/js/app.js"></script>
+
+</body>
+</html>
