@@ -10,31 +10,43 @@ from backend.settings import save_music_folder
 
 
 def main():
-    print("=== Local Music Player Setup ===\n")
+    print("=== Brotify Setup ===\n")
 
-    default_folder = Path(user_music_dir()).expanduser()
+    default_location = Path(user_music_dir()).expanduser()
 
-    print(f"Default music folder: {default_folder}")
-    location = input(
-        "\nMusic folder (Enter to use the default): "
-    ).strip().strip("\"'")
+    print("Where would you like to create your music folder?")
 
-    music_folder = (
-        Path(location).expanduser()
-        if location
-        else default_folder
-    ).resolve()
+    while True:
+        location = input(
+            f"Location (Enter = {default_location}): "
+        ).strip().strip("\"'")
 
-    try:
-        music_folder.mkdir(parents=True, exist_ok=True)
-        save_music_folder(music_folder)
+        base_folder = Path(
+            location or default_location
+        ).expanduser()
 
-    except OSError as error:
-        print(f"\nUnable to configure music folder: {error}")
-        return
+        if not base_folder.is_dir():
+            print("The selected location does not exist or is not a directory.\n")
+            continue
 
-    print(f"\nMusic folder configured successfully:")
-    print(music_folder)
+        folder_name = (
+            input("\nFolder name (Enter = Brotify): ").strip()
+            or "Brotify"
+        )
+
+        music_folder = (base_folder / folder_name).resolve()
+
+        try:
+            music_folder.mkdir(parents=True, exist_ok=True)
+            save_music_folder(music_folder)
+
+        except OSError as error:
+            print(f"\nUnable to create music folder: {error}\n")
+            continue
+
+        print("\nMusic folder created successfully!")
+        print(f"Location: {music_folder}")
+        break
 
 
 if __name__ == "__main__":
