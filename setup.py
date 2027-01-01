@@ -1,43 +1,40 @@
 
 """
-Start the local music player and open it in the browser.
+Configure the local music library.
 """
 
-import webbrowser
+from pathlib import Path
+from platformdirs import user_music_dir
 
-from backend.settings import load_music_folder
-from backend.server import create_server
+from backend.settings import save_music_folder
 
 
 def main():
-    music_folder = load_music_folder()
+    print("=== Local Music Player Setup ===\n")
 
-    if music_folder is None:
-        print(
-            "No music folder has been configured yet.\n"
-            "Run: python setup.py"
-        )
-        return
+    default_folder = Path(user_music_dir()).expanduser()
 
-    server = create_server(music_folder)
-    url = f"http://127.0.0.1:{server.server_port}"
+    print(f"Default music folder: {default_folder}")
+    location = input(
+        "\nMusic folder (Enter to use the default): "
+    ).strip().strip("\"'")
 
-    print(
-        f"Music library: {music_folder}\n"
-        f"Player: {url}\n"
-        "Press Ctrl+C to exit."
-    )
-
-    webbrowser.open(url)
+    music_folder = (
+        Path(location).expanduser()
+        if location
+        else default_folder
+    ).resolve()
 
     try:
-        server.serve_forever()
+        music_folder.mkdir(parents=True, exist_ok=True)
+        save_music_folder(music_folder)
 
-    except KeyboardInterrupt:
-        print("\nGoodbye.")
+    except OSError as error:
+        print(f"\nUnable to configure music folder: {error}")
+        return
 
-    finally:
-        server.server_close()
+    print(f"\nMusic folder configured successfully:")
+    print(music_folder)
 
 
 if __name__ == "__main__":
